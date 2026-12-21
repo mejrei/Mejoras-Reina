@@ -23,13 +23,35 @@
   body{
     font-family:'Nunito',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
     color:var(--ink);
-    background:linear-gradient(155deg,var(--bg1) 0%,var(--bg2) 100%);
+background:linear-gradient(155deg,var(--bg1) 0%,var(--bg2) 100%);
     min-height:100vh;
   }
+  .bg-blobs{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+  .bg-blobs span{position:absolute;border-radius:50%;filter:blur(62px);opacity:.55;animation:drift 16s ease-in-out infinite alternate}
+  .bg-blobs span:nth-child(1){width:420px;height:420px;background:#9fd7ff;top:-120px;left:-100px}
+  .bg-blobs span:nth-child(2){width:380px;height:380px;background:#8ee9d8;bottom:-130px;right:-90px;animation-delay:-5s}
+  .bg-blobs span:nth-child(3){width:300px;height:300px;background:#c4b5fd;top:38%;left:55%;animation-delay:-9s;opacity:.35}
+  @keyframes drift{
+    0%{transform:translate(0,0) scale(1)}
+    50%{transform:translate(38px,-30px) scale(1.08)}
+    100%{transform:translate(-30px,28px) scale(.96)}
+  }
+  #view-login,.wrap{position:relative;z-index:1}
   button{font-family:inherit;cursor:pointer}
   input,select,textarea{font-family:inherit;font-size:1rem}
-
-  /* ---------- Barra superior ---------- */
+  .btn,.ev-tab,.icon-btn,.person-option,.mini{transition:transform .16s ease, box-shadow .16s ease, background .16s ease, border-color .16s ease}
+.btn:active,.ev-tab:active,.icon-btn:active,.person-option:active{transform:scale(.96)}
+  .btn-add:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(20,184,166,.34)}
+  .kid-card{animation:cardIn .34s ease both}
+  @keyframes cardIn{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+  .overlay.show .modal{animation:modalIn .22s ease}
+  @keyframes modalIn{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+  .check-grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+  .check-chip{display:flex;align-items:center;gap:.55rem;border:2px solid var(--line);border-radius:14px;padding:.6rem .8rem;background:#fff;font-weight:800;font-size:.86rem;cursor:pointer;transition:border-color .16s ease,background .16s ease}
+  .check-chip:has(input:checked){border-color:var(--aqua-deep);background:var(--aqua-soft);color:#0f766e}
+  .check-chip input{width:18px;height:18px;accent-color:var(--aqua-deep)}
+  .optional-field{animation:cardIn .25s ease}
+/* ---------- Barra superior ---------- */
   .topbar{
     position:sticky;top:0;z-index:20;
     background:rgba(255,255,255,.86);backdrop-filter:blur(8px);
@@ -42,9 +64,11 @@
   .brand{display:flex;align-items:center;gap:.6rem;font-weight:900;font-size:1.2rem}
   .brand .logo{
     width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
-    background:linear-gradient(135deg,var(--blue),var(--aqua-deep));color:#fff;font-size:1.2rem;
+    background:linear-gradient(135deg,var(--blue),var(--aqua-deep));color:#fff;
     box-shadow:var(--shadow);
   }
+  .brand .logo svg{display:block}
+  .login-logo svg{display:block}
   .brand small{display:block;font-size:.72rem;font-weight:700;color:var(--muted)}
   .topbar-spacer{flex:1}
   .user-chip{
@@ -52,7 +76,7 @@
     color:#0f766e;font-weight:800;padding:.45rem .8rem;border-radius:999px;font-size:.88rem;
   }
   .icon-btn{
-    border:1px solid var(--line);background:#fff;color:var(--muted);
+border:1px solid var(--line);background:#fff;color:var(--muted);
     border-radius:12px;padding:.45rem .8rem;font-weight:700;font-size:.88rem;
   }
   .icon-btn:hover{background:var(--blue-soft);color:var(--blue-deep)}
@@ -71,7 +95,7 @@
   .login-logo{
     width:70px;height:70px;margin:0 auto .6rem;border-radius:22px;display:grid;place-items:center;
     background:linear-gradient(135deg,var(--blue),var(--aqua-deep));color:#fff;font-size:2.2rem;
-  }
+}
   .field{margin-bottom:1rem}
   .field label{display:block;font-weight:800;font-size:.9rem;margin-bottom:.4rem}
   .person-row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
@@ -89,7 +113,7 @@
   .btn-primary{
     width:100%;border:none;border-radius:16px;padding:.95rem 1rem;font-size:1.05rem;font-weight:900;
     color:#fff;background:linear-gradient(135deg,var(--blue-deep),var(--blue) 55%,var(--aqua-deep));
-    box-shadow:0 10px 22px rgba(47,111,237,.32);
+box-shadow:0 10px 22px rgba(47,111,237,.32);
   }
   .btn-primary:hover{filter:brightness(1.05)}
   .login-error{color:#be2f45;font-weight:800;text-align:center;min-height:1.2rem;margin:.5rem 0 0;font-size:.9rem}
@@ -109,7 +133,7 @@
   .app-head h2{margin:0;font-size:1.35rem}
   .app-head .muted{color:var(--muted);font-weight:600;font-size:.9rem}
   .stats{display:grid;grid-template-columns:repeat(4,minmax(110px,1fr));gap:.7rem;margin:.4rem 0 1rem}
-  .stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:.8rem .9rem;box-shadow:0 4px 14px rgba(31,84,140,.08)}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:.8rem .9rem;box-shadow:0 4px 14px rgba(31,84,140,.08)}
   .stat .num{font-size:1.5rem;font-weight:900;color:var(--blue-deep)}
   .stat .lbl{font-size:.78rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
   .stat.aqua .num{color:var(--aqua-deep)}
@@ -119,7 +143,7 @@
   .filter-select:focus{outline:none;border-color:var(--celeste)}
   .undo-btn{margin-left:.7rem;border:none;background:#fff;color:var(--blue-deep);font-weight:800;border-radius:999px;padding:.28rem .75rem;font-size:.85rem;pointer-events:auto}
   .event-tabs{display:flex;gap:.55rem;flex-wrap:wrap;margin-bottom:1rem}
-  .ev-tab{border:2px solid var(--line);background:#fff;color:var(--blue-deep);border-radius:999px;padding:.45rem .95rem;font-weight:800;font-size:.86rem}
+.ev-tab{border:2px solid var(--line);background:#fff;color:var(--blue-deep);border-radius:999px;padding:.45rem .95rem;font-weight:800;font-size:.86rem}
   .ev-tab.active{background:linear-gradient(135deg,var(--blue),var(--aqua-deep));color:#fff;border-color:transparent}
   .meta-row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
   .event-chip{background:var(--aqua-soft);color:#0f766e;border-radius:999px;padding:.16rem .6rem;font-size:.76rem;font-weight:800}
@@ -131,7 +155,7 @@
   .search:focus{outline:none;border-color:var(--celeste)}
   .btn{border:none;border-radius:14px;padding:.68rem 1.05rem;font-weight:800;font-size:.92rem;display:inline-flex;align-items:center;gap:.45rem}
   .btn-add{color:#fff;background:linear-gradient(135deg,var(--blue-deep),var(--aqua-deep));box-shadow:0 8px 18px rgba(20,184,166,.28)}
-  .btn-ghost{background:#fff;border:1px solid var(--line);color:var(--blue-deep)}
+.btn-ghost{background:#fff;border:1px solid var(--line);color:var(--blue-deep)}
   .btn-ghost:hover{background:var(--blue-soft)}
 
   /* ---------- Tarjetas ---------- */
@@ -145,10 +169,9 @@
   .kid-sub{font-size:.83rem;color:var(--muted);font-weight:600}
   .badge{display:inline-block;padding:.16rem .6rem;border-radius:999px;font-size:.74rem;font-weight:800;margin-left:.4rem}
   .badge.nino{background:var(--blue-soft);color:var(--blue-deep)}
-  .badge.nina{background:#ffe8f0;color:#be3a72}
+.badge.nina{background:#ffe8f0;color:#be3a72}
   .age-chip{background:var(--aqua-soft);color:#0f766e;border-radius:999px;padding:.16rem .6rem;font-size:.78rem;font-weight:800}
   .gift-row{display:flex;gap:.5rem;align-items:flex-start;background:var(--celeste-soft);border-radius:12px;padding:.55rem .7rem;font-size:.9rem}
-  .gift-row.empty{background:#f3f8fc;color:var(--muted);font-style:italic}
   .delivered-row{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:.88rem;color:var(--aqua-deep)}
   .delivered-row input{width:18px;height:18px;accent-color:var(--aqua-deep)}
   .card-actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:auto}
@@ -160,7 +183,7 @@
   .empty-state .big{font-size:3rem;margin-bottom:.6rem}
 
   /* ---------- Modal ---------- */
-  .overlay{position:fixed;inset:0;background:rgba(15,45,75,.45);display:none;place-items:center;padding:1rem;z-index:40}
+.overlay{position:fixed;inset:0;background:rgba(15,45,75,.45);display:none;place-items:center;padding:1rem;z-index:40}
   .overlay.show{display:grid}
   .modal{background:#fff;border-radius:22px;width:100%;max-width:460px;padding:1.6rem;box-shadow:var(--shadow);max-height:92vh;overflow:auto}
   .modal h3{margin:0 0 1.1rem;font-size:1.25rem}
@@ -175,23 +198,26 @@
 
   /* ---------- Toast ---------- */
   #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:.7rem 1.2rem;border-radius:14px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:90%}
-  #toast.show{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}
 
   footer{text-align:center;color:var(--muted);font-size:.78rem;padding:1.5rem 0 0}
 
   /* ---------- Impresión ---------- */
   @media print{
-    #view-login,#view-app,.banner,#toast,.no-print{display:none !important}
+    #view-login,#view-app,.banner,#toast,.no-print,.bg-blobs{display:none !important}
     body{background:#fff}
     #print-cards{display:block}
-    .print-page{display:grid;grid-template-columns:repeat(3,1fr);gap:10mm;page-break-after:always;padding:6mm}
+    .print-page{display:grid;grid-template-columns:repeat(3,1fr);gap:8mm;page-break-after:always;padding:5mm}
     .print-page:last-child{page-break-after:auto}
-    .print-card{border:1.6px dashed #4aa3d8;border-radius:16px;padding:14px;min-height:215px;break-inside:avoid;color:#12304a;background:#fff}
-    .print-card .pc-emoji{font-size:2.1rem;text-align:center}
-    .print-card .pc-name{font-weight:900;font-size:1.05rem;text-align:center;margin:.3rem 0}
-    .print-card .pc-sub{text-align:center;font-size:.84rem;color:#3d5a72;margin-bottom:.55rem}
-    .print-card .pc-row{font-size:.84rem;margin:.28rem 0}
-    .print-card .pc-msg{margin-top:.65rem;font-style:italic;text-align:center;font-size:.85rem;border-top:1px solid #cfe6f5;padding-top:.55rem}
+    .print-card{border:1.4px solid #7db9e8;border-radius:14px;padding:11px 12px;min-height:218px;break-inside:avoid;color:#12304a;background:#fff;display:flex;flex-direction:column}
+    .print-card .pc-kicker{text-align:center;font-weight:900;letter-spacing:.09em;font-size:.72rem;color:#1d4ed8}
+    .print-card .pc-org{text-align:center;font-weight:800;font-size:.76rem;color:#0f766e;margin-top:2px}
+    .print-card .pc-role{text-align:center;font-size:.68rem;color:#5d7a93;margin:2px 0 6px}
+.print-card .pc-num{text-align:right;font-weight:800;font-size:.7rem;color:#5d7a93}
+    .print-card .pc-name{text-align:center;font-weight:900;font-size:1rem;margin:4px 0 2px}
+    .print-card .pc-gender-age{text-align:center;font-size:.76rem;font-weight:700;color:#3d5a72;margin-bottom:6px}
+    .print-card .pc-msg{font-size:.76rem;line-height:1.42;text-align:center;color:#29475f;font-style:italic}
+    .print-card .pc-foot{text-align:center;font-size:.68rem;color:#5d7a93;margin-top:auto;padding-top:6px}
   }
   @media (max-width:640px){
     .stats{grid-template-columns:1fr 1fr}
@@ -200,11 +226,19 @@
 </style>
 </head>
 <body>
+<div class="bg-blobs" aria-hidden="true"><span></span><span></span><span></span></div>
 
 <!-- ======================= Pantalla de acceso ======================= -->
 <section id="view-login">
   <div class="login-card">
-    <div class="login-logo">🎁</div>
+    <div class="login-logo" aria-hidden="true">
+      <svg viewBox="0 0 48 48" width="42" height="42">
+        <path d="M24 5l2.4 4.7 5.2.8-3.8 3.6.9 5.2-4.7-2.5-4.7 2.5.9-5.2-3.8-3.6 5.2-.8z" fill="#ffd166"/>
+<rect x="9" y="17" width="30" height="21" rx="5" fill="#ffffff"/>
+        <rect x="7" y="14" width="34" height="6" rx="3" fill="#d9f7f2"/>
+        <path d="M24 14v24" stroke="#2f6fed" stroke-width="2.6" stroke-linecap="round"/>
+      </svg>
+    </div>
     <h1>Mejoras Reina</h1>
     <p class="sub">Lista de niños y niñas para los eventos familiares</p>
 
@@ -222,7 +256,7 @@
     </div>
 
     <button id="btn-login" class="btn-primary" type="button">Entrar a la lista</button>
-    <p id="login-error" class="login-error"></p>
+<p id="login-error" class="login-error"></p>
     <p class="login-note">Usa el nombre y el código que te compartió la familia. Sin código válido no se puede ver la lista.</p>
   </div>
 </section>
@@ -232,11 +266,18 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <div class="logo">🎁</div>
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="24" height="24">
+            <path d="M24 5l2.4 4.7 5.2.8-3.8 3.6.9 5.2-4.7-2.5-4.7 2.5.9-5.2-3.8-3.6 5.2-.8z" fill="#ffd166"/>
+            <rect x="9" y="17" width="30" height="21" rx="5" fill="#ffffff"/>
+            <rect x="7" y="14" width="34" height="6" rx="3" fill="#d9f7f2"/>
+            <path d="M24 14v24" stroke="#2f6fed" stroke-width="2.6" stroke-linecap="round"/>
+          </svg>
+        </div>
         <div>Mejoras Reina<small>Niños y niñas · Regalos para eventos</small></div>
       </div>
       <div class="topbar-spacer"></div>
-      <div class="user-chip" id="user-chip">👤</div>
+<div class="user-chip" id="user-chip">👤</div>
       <button class="icon-btn no-print" id="btn-logout" type="button">Salir</button>
     </div>
   </header>
@@ -257,11 +298,9 @@
     </div>
 
     <div class="event-tabs no-print" id="event-tabs">
-      <button class="ev-tab active" type="button" data-event="todos">Todos</button>
+<button class="ev-tab active" type="button" data-event="todos">Todos</button>
       <button class="ev-tab" type="button" data-event="Navidad">🎄 Navidad</button>
-      <button class="ev-tab" type="button" data-event="Día de Reyes">👑 Día de Reyes</button>
-      <button class="ev-tab" type="button" data-event="Cumpleaños">🎂 Cumpleaños</button>
-      <button class="ev-tab" type="button" data-event="Otro">🎁 Otro evento</button>
+      <button class="ev-tab" type="button" data-event="Día del Niño">🎈 Día del Niño</button>
     </div>
 
     <div class="tools no-print">
@@ -278,7 +317,7 @@
         <option value="entregados">Solo entregados</option>
       </select>
       <select id="f-genero" class="filter-select">
-        <option value="todos">Todos los niños y niñas</option>
+<option value="todos">Todos los niños y niñas</option>
         <option value="Niño">Solo niños</option>
         <option value="Niña">Solo niñas</option>
       </select>
@@ -287,9 +326,6 @@
         <option value="edad">Ordenar por edad</option>
         <option value="nombre">Ordenar por nombre</option>
       </select>
-      <button class="btn btn-ghost" id="btn-backup" type="button">💾 Respaldar lista</button>
-      <button class="btn btn-ghost" id="btn-restore" type="button">♻ Restaurar respaldo</button>
-      <input type="file" id="restore-file" accept="application/json,.json" hidden />
     </div>
 
     <div class="grid" id="grid"></div>
@@ -331,27 +367,27 @@
       <div class="hint">Puedes dejarlo vacío si no sabes la edad.</div>
     </div>
     <div class="field">
-      <label for="f-regalo">Regalo (opcional)</label>
-      <textarea id="f-regalo" rows="2" class="search" style="width:100%;resize:vertical" maxlength="120"></textarea>
-      <div class="hint">Se puede guardar sin regalo y agregarle después.</div>
-    </div>
-    <div class="field">
       <label for="f-evento">Evento</label>
-      <select id="f-evento" class="search" style="width:100%">
+<select id="f-evento" class="search" style="width:100%">
         <option value="Navidad">🎄 Navidad</option>
-        <option value="Día de Reyes">👑 Día de Reyes</option>
-        <option value="Cumpleaños">🎂 Cumpleaños</option>
-        <option value="Otro">🎁 Otro evento</option>
+        <option value="Día del Niño">🎈 Día del Niño</option>
+        <option value="Todos los eventos">✨ Agregarlo en todos los eventos</option>
       </select>
-      <input id="f-evento-texto" class="search" style="width:100%;display:none;margin-top:.5rem" maxlength="30" placeholder="Escribe el nombre del evento (ej.: Día del Niño)" />
     </div>
     <div class="field">
-      <label for="f-dador">¿Quién dará el regalo?</label>
-      <select id="f-dador" class="search" style="width:100%">
-        <option value="Por definir">Por definir</option>
-        <option value="Eykel">Eykel</option>
-        <option value="Daniel">Daniel</option>
-      </select>
+      <label>Opciones adicionales</label>
+      <div class="check-grid">
+        <label class="check-chip"><input type="checkbox" id="ck-regalo" /><span>🎁 Agregar regalo</span></label>
+        <label class="check-chip"><input type="checkbox" id="ck-padrino" /><span>🤝 Agregar padrino o madrina</span></label>
+      </div>
+    </div>
+    <div class="field optional-field" id="wrap-regalo" style="display:none">
+      <label for="f-regalo">Regalo</label>
+      <textarea id="f-regalo" rows="2" class="search" style="width:100%;resize:vertical" maxlength="120"></textarea>
+    </div>
+    <div class="field optional-field" id="wrap-padrino" style="display:none">
+      <label for="f-padrino">Padrino o madrina</label>
+<input id="f-padrino" class="search" style="width:100%" maxlength="60" placeholder="Nombre de la persona que apadrinará al niño o niña" />
     </div>
     <div class="modal-actions">
       <button class="btn btn-ghost" id="form-cancel" type="button">Cancelar</button>
@@ -417,11 +453,11 @@ let lastDeleted = null;
 let undoTimer = null;
 
 const EVENT_MESSAGES = {
-  "Navidad": "¡Que la magia de Navidad llene tu corazón! Este regalo viene con mucho cariño.",
-  "Día de Reyes": "Los Reyes traen tu ilusión. ¡Que este regalo te llene de alegría!",
-  "Cumpleaños": "¡Feliz cumpleaños! Que este regalo celebre lo especial que eres."
+  "Navidad": "Esta Navidad, vos podés hacer realidad una sonrisa. Gracias por convertir un gesto de cariño en un momento de ilusión y alegría. ¡Que la magia de compartir nos una esta Navidad!",
+  "Día del Niño": "En su día cada niño merece sonreír y sentirse especial. Gracias por convertir este detalle en un momento lleno de alegría. ¡Que la diversión y el cariño los acompañen siempre!",
+  "Todos los eventos": "Con cada gesto de cariño se hace realidad una sonrisa. Gracias por compartir alegría y convertir un detalle en un recuerdo muy especial."
 };
-const EVENT_EMOJI = { "Navidad":"🎄", "Día de Reyes":"👑", "Cumpleaños":"🎂", "Otro":"🎁" };
+const EVENT_EMOJI = { "Navidad":"🎄", "Día del Niño":"🎈", "Todos los eventos":"✨" };
 
 const $ = (sel) => document.querySelector(sel);
 const dbReady = () => /firebaseio\.com/.test(FIREBASE.databaseURL) && !FIREBASE.databaseURL.startsWith("PON-AQUI");
@@ -447,7 +483,7 @@ async function dbFetch(method, path, body){
     body: body === undefined ? undefined : JSON.stringify(body)
   });
   if(!res.ok) throw new Error("HTTP " + res.status);
-  if(res.status === 204) return null;
+if(res.status === 204) return null;
   return res.json();
 }
 function cacheLocal(){
@@ -482,7 +518,7 @@ async function addKid(data){
     kids.push({ id: res.name, ...saved });
   }else{
     const saved = { ...data, id: "local-" + Date.now(), creadoPor: session.name };
-    kids.push(saved);
+kids.push(saved);
   }
   cacheLocal(); render();
 }
@@ -528,44 +564,13 @@ async function restoreDeleted(){
   undoTimer = setTimeout(() => { t.classList.remove("show"); t.textContent = ""; }, 1800);
   lastDeleted = null;
 }
-function backupJSON(){
-  const data = { app: "mejoras-reina", version: 1, fecha: new Date().toISOString(), kids };
-  const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = "mejoras-reina-respaldo-" + new Date().toISOString().slice(0, 10) + ".json";
-  a.click();
-  URL.revokeObjectURL(a.href);
-  toast("Respaldo descargado (" + kids.length + " registros)");
-}
-async function restoreJSON(file){
-  let data;
-  try{ data = JSON.parse(await file.text()); }catch(e){ toast("Ese archivo no es un respaldo válido"); return; }
-  const arr = Array.isArray(data) ? data : data.kids;
-  if(!Array.isArray(arr) || !arr.length){ toast("El respaldo no tiene registros"); return; }
-  if(!confirm("¿Reemplazar la lista actual con " + arr.length + " registros del respaldo?")) return;
-  if(dbReady()){
-    try{
-      const current = await dbFetch("GET", "kids");
-      if(current) for(const id of Object.keys(current)){ try{ await dbFetch("DELETE", "kids/" + id); }catch(e){} }
-      for(const item of arr){
-        const { id: _omit, ...payload } = item;
-        await dbFetch("POST", "kids", payload);
-      }
-      await loadKids();
-    }catch(e){ toast("No se pudo restaurar en la nube; revisa la conexión"); return; }
-  }else{
-    kids = arr; cacheLocal(); render();
-  }
-  toast("Respaldo restaurado: " + arr.length + " registros");
-}
 async function duplicateKid(id){
   const src = kids.find(k => k.id === id);
   if(!src) return;
   const copy = {
     nombre: src.nombre, apellidos: src.apellidos, edad: src.edad,
-    genero: src.genero, regalo: src.regalo,
-    evento: src.evento, eventoTexto: src.eventoTexto, dador: src.dador,
+    genero: src.genero, regalo: src.regalo, padrino: src.padrino,
+    evento: src.evento,
     entregado: false, creadoEn: new Date().toISOString(), creadoPor: session.name
   };
   if(dbReady()){
@@ -573,7 +578,7 @@ async function duplicateKid(id){
     kids.push({ id: res.name, ...copy });
   }else{
     copy.id = "local-" + Date.now();
-    kids.push(copy);
+kids.push(copy);
   }
   cacheLocal(); render();
   toast("Registro duplicado como pendiente de entrega");
@@ -585,7 +590,6 @@ async function duplicateKid(id){
 function edadNum(k){ return (k.edad === null || k.edad === undefined || k.edad === "") ? 999 : Number(k.edad); }
 function eventLabel(k){
   if(!k.evento) return "General";
-  if(k.evento === "Otro") return k.eventoTexto?.trim() || "Otro evento";
   return k.evento;
 }
 function eventEmoji(k){ return EVENT_EMOJI[k.evento] || "🎁"; }
@@ -594,8 +598,7 @@ function matchesFilters(k){
   if(filters.estado === "entregados" && !k.entregado) return false;
   if(filters.genero !== "todos" && k.genero !== filters.genero) return false;
   if(activeEvent !== "todos"){
-    if(activeEvent === "Otro"){ if(k.evento !== "Otro") return false; }
-    else if(k.evento !== activeEvent) return false;
+    if(k.evento !== activeEvent && k.evento !== "Todos los eventos") return false;
   }
   return true;
 }
@@ -603,7 +606,7 @@ function applySort(list){
   const arr = [...list];
   if(filters.orden === "edad"){
     arr.sort((a,b) => (edadNum(a) - edadNum(b)) || String(a.nombre || "").localeCompare(String(b.nombre || ""), "es"));
-  }else if(filters.orden === "nombre"){
+}else if(filters.orden === "nombre"){
     arr.sort((a,b) => String(a.nombre || "").localeCompare(String(b.nombre || ""), "es"));
   }else{
     arr.sort((a,b) => (!!a.entregado - !!b.entregado) || new Date(b.creadoEn || 0) - new Date(a.creadoEn || 0));
@@ -614,7 +617,7 @@ function visibleKids(){
   const q = $("#search").value.trim().toLowerCase();
   return applySort(kids.filter(k =>
     matchesFilters(k) &&
-    (!q || [k.nombre, k.apellidos, k.regalo].join(" ").toLowerCase().includes(q))
+    (!q || [k.nombre, k.apellidos, k.regalo, k.padrino].join(" ").toLowerCase().includes(q))
   ));
 }
 function fmtDate(iso){
@@ -630,7 +633,7 @@ function renderStats(){
 }
 function render(){
   renderStats();
-  document.querySelectorAll(".ev-tab").forEach(b => b.classList.toggle("active", b.dataset.event === activeEvent));
+document.querySelectorAll(".ev-tab").forEach(b => b.classList.toggle("active", b.dataset.event === activeEvent));
   const list = visibleKids();
   $("#empty-state").style.display = list.length ? "none" : "block";
   if(!list.length){
@@ -653,17 +656,15 @@ function render(){
           <div class="kid-name"></div>
           <div class="kid-sub"></div>
         </div>
-      </div>
+</div>
       <div>
         ${k.edad !== null && k.edad !== undefined && k.edad !== "" ? `<span class="age-chip">🎈 ${k.edad} años</span>` : ""}
         <span class="badge ${isNina ? "nina" : "nino"}">${k.genero || "Sin género"}</span>
       </div>
-      <div class="gift-row ${k.regalo ? "" : "empty"}">
-        <span>🎁</span><span>${k.regalo ? escapeHtml(k.regalo) : "Regalo sin definir todavía"}</span>
-      </div>
+      ${k.regalo ? `<div class="gift-row"><span>🎁</span><span>${escapeHtml(k.regalo)}</span></div>` : ""}
       <div class="meta-row">
         <span class="event-chip">${eventEmoji(k)} ${escapeHtml(eventLabel(k))}</span>
-        <span class="dador-line">🎀 Lo da: ${escapeHtml(k.dador || "Por definir")}</span>
+        ${k.padrino ? `<span class="dador-line">🤝 ${escapeHtml(k.padrino)}</span>` : ""}
       </div>
       <label class="delivered-row">
         <input type="checkbox" data-action="toggle" ${k.entregado ? "checked" : ""} />
@@ -673,7 +674,7 @@ function render(){
         <button class="mini" data-action="edit">✏️ Editar</button>
         <button class="mini" data-action="duplicate">⧉ Duplicar</button>
         <button class="mini danger" data-action="delete">🗑 Borrar</button>
-      </div>
+</div>
       <div class="kid-sub">Registrado por ${escapeHtml(k.creadoPor || "—")} · ${fmtDate(k.creadoEn)}</div>
     `;
     card.querySelector(".kid-name").textContent = k.nombre || "(sin nombre)";
@@ -699,7 +700,7 @@ async function handleCardAction(action, id, btn){
   if(action === "duplicate") await duplicateKid(id);
   if(action === "delete"){
     pendingDeleteId = id;
-    const k = kids.find(x=>x.id===id);
+const k = kids.find(x=>x.id===id);
     $("#confirm-text").textContent = `Se quitará a “${k.nombre} ${k.apellidos || ""}” de la lista.`;
     $("#modal-confirm").classList.add("show");
   }
@@ -717,17 +718,18 @@ function openForm(id){
   $("#f-apellidos").value = k?.apellidos || "";
   $("#f-edad").value = (k && k.edad !== null && k.edad !== undefined) ? k.edad : "";
   $("#f-regalo").value = k?.regalo || "";
+  $("#f-padrino").value = k?.padrino || "";
+  $("#ck-regalo").checked = !!(k?.regalo);
+  $("#ck-padrino").checked = !!(k?.padrino);
   $("#f-evento").value = k?.evento || (activeEvent !== "todos" ? activeEvent : "Navidad");
-  $("#f-evento-texto").value = k?.eventoTexto || "";
-  $("#f-dador").value = k?.dador || "Por definir";
-  toggleOtroEvento();
+syncOptionalFields();
   syncGenderButtons();
   $("#modal-form").classList.add("show");
   setTimeout(()=>$("#f-nombre").focus(), 80);
 }
-function toggleOtroEvento(){
-  const esOtro = $("#f-evento").value === "Otro";
-  $("#f-evento-texto").style.display = esOtro ? "block" : "none";
+function syncOptionalFields(){
+  $("#wrap-regalo").style.display = $("#ck-regalo").checked ? "block" : "none";
+  $("#wrap-padrino").style.display = $("#ck-padrino").checked ? "block" : "none";
 }
 function syncGenderButtons(){
   document.querySelectorAll(".seg-btn").forEach(b=>{
@@ -744,14 +746,13 @@ function kidKey(nombre, apellidos, edad){ return normText(nombre) + "|" + normTe
 async function saveForm(force){
   const nombre = $("#f-nombre").value.trim();
   if(!nombre){ toast("Escribe al menos el nombre"); $("#f-nombre").focus(); return; }
-  const apellidos = $("#f-apellidos").value.trim();
+const apellidos = $("#f-apellidos").value.trim();
   const edadRaw = $("#f-edad").value.trim();
   const edad = edadRaw === "" ? null : Math.max(0, Math.min(17, Number(edadRaw)));
-  const regalo = $("#f-regalo").value.trim();
+  const regalo = $("#ck-regalo").checked ? $("#f-regalo").value.trim() : "";
+  const padrino = $("#ck-padrino").checked ? $("#f-padrino").value.trim() : "";
   const evento = $("#f-evento").value;
-  const eventoTexto = evento === "Otro" ? $("#f-evento-texto").value.trim() : "";
-  const dador = $("#f-dador").value;
-  const payload = { nombre, apellidos, edad, genero: selectedGender, regalo, evento, eventoTexto, dador };
+  const payload = { nombre, apellidos, edad, genero: selectedGender, regalo, padrino, evento };
 
   const key = kidKey(nombre, apellidos, edad);
   const dup = kids.find(k => k.id !== editingId && kidKey(k.nombre, k.apellidos, k.edad) === key);
@@ -766,7 +767,7 @@ async function saveForm(force){
 
   if(editingId){
     await updateKid(editingId, payload);
-    toast("Registro actualizado");
+toast("Registro actualizado");
   }else{
     payload.entregado = false;
     payload.creadoEn = new Date().toISOString();
@@ -780,37 +781,44 @@ async function saveForm(force){
    6) ACCIONES GENERALES
    ===================================================================== */
 function eventMessage(k){
-  if(k.evento === "Otro") return "Con mucho cariño para ti. ¡Que disfrutes este regalo!";
-  return EVENT_MESSAGES[k.evento] || "Con mucho cariño para ti. ¡Que disfrutes este regalo!";
+  return EVENT_MESSAGES[k.evento] || EVENT_MESSAGES["Todos los eventos"];
 }
-function pcCard(k){
+function pcKicker(k){
+  if(k.evento === "Día del Niño") return "FIESTA DEL DÍA DEL NIÑO";
+  if(k.evento === "Todos los eventos") return "MOMENTO ESPECIAL";
+  return "FIESTA DE NAVIDAD";
+}
+function pcCard(k, idx){
   const nombre = `${k.nombre || ""} ${k.apellidos || ""}`.trim();
   const edad = (k.edad === null || k.edad === undefined || k.edad === "") ? "Sin edad" : `${k.edad} años`;
-  const regalo = k.regalo ? escapeHtml(k.regalo) : "Regalo por definir";
+  const generoTxt = k.genero === "Niña" ? "Niña" : "Niño";
   return `<div class="print-card">
-    <div class="pc-emoji">${k.genero === "Niña" ? "👧" : "🧒"}</div>
+<div class="pc-kicker">✦ ${pcKicker(k)} ✦</div>
+    <div class="pc-org">Mejoras Reina</div>
+    <div class="pc-role">Tarjeta para padrino o madrina</div>
+    <div class="pc-num">N.º ${idx + 1}</div>
     <div class="pc-name">${escapeHtml(nombre)}</div>
-    <div class="pc-sub">${edad} · ${escapeHtml(eventLabel(k))}</div>
-    <div class="pc-row">🎁 <b>Regalo:</b> ${regalo}</div>
-    <div class="pc-row">🎀 <b>Lo da:</b> ${escapeHtml(k.dador || "Por definir")}</div>
+    <div class="pc-gender-age">${generoTxt} · Edad: ${edad}</div>
     <div class="pc-msg">${escapeHtml(eventMessage(k))}</div>
+    <div class="pc-foot">Con cariño, Mejoras Reina</div>
   </div>`;
 }
 function printCards(){
   const list = visibleKids();
   if(!list.length){ toast("No hay tarjetas en el filtro actual para imprimir"); return; }
   const pages = [];
+  let n = 0;
   for(let i = 0; i < list.length; i += 6){
-    pages.push(`<div class="print-page">${list.slice(i, i + 6).map(pcCard).join("")}</div>`);
+    pages.push(`<div class="print-page">${list.slice(i, i + 6).map(k => pcCard(k, n++)).join("")}</div>`);
   }
   $("#print-cards").innerHTML = pages.join("");
   window.print();
 }
 function exportCSV(){
-  const rows = [["Nombre","Apellidos","Edad","Género","Evento","Regalo","Quién lo da","Entregado","Registrado por","Fecha"]];
-  sorted(kids).forEach(k => rows.push([
+  const rows = [["Nombre","Apellidos","Edad","Género","Evento","Regalo","Padrino o madrina","Entregado","Registrado por","Fecha"]];
+sorted(kids).forEach(k => rows.push([
     k.nombre, k.apellidos, k.edad ?? "", k.genero, eventLabel(k), k.regalo,
-    k.dador || "Por definir", k.entregado ? "Sí" : "No", k.creadoPor || "", fmtDate(k.creadoEn)
+    k.padrino || "", k.entregado ? "Sí" : "No", k.creadoPor || "", fmtDate(k.creadoEn)
   ]));
   const csv = "﻿" + rows.map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(",")).join("\n");
   const blob = new Blob([csv], { type:"text/csv;charset=utf-8" });
@@ -832,7 +840,7 @@ function renderLoginState(){
 function tryLogin(){
   const code = $("#code-input").value.trim();
   const err = $("#login-error");
-  const user = USERS.find(u => u.name === selectedPerson && u.code === code);
+const user = USERS.find(u => u.name === selectedPerson && u.code === code);
   if(!selectedPerson || !user){
     err.textContent = "Nombre o código incorrecto. Revisa e intenta de nuevo.";
     $("#view-login .login-card").classList.add("shake");
@@ -860,7 +868,7 @@ function logout(){
 }
 
 /* =====================================================================
-   8) EVENTOS E INICIO
+8) EVENTOS E INICIO
    ===================================================================== */
 document.querySelectorAll(".person-option").forEach(b =>
   b.addEventListener("click", () => { selectedPerson = b.dataset.person; renderLoginState(); }));
@@ -873,9 +881,10 @@ $("#form-cancel").addEventListener("click", () => $("#modal-form").classList.rem
 $("#form-save").addEventListener("click", () => saveForm(false));
 document.querySelectorAll(".seg-btn").forEach(b =>
   b.addEventListener("click", () => { selectedGender = b.dataset.gender; syncGenderButtons(); }));
-$("#f-evento").addEventListener("change", toggleOtroEvento);
+$("#ck-regalo").addEventListener("change", syncOptionalFields);
+$("#ck-padrino").addEventListener("change", syncOptionalFields);
 document.querySelectorAll(".ev-tab").forEach(b =>
-  b.addEventListener("click", () => { activeEvent = b.dataset.event; render(); }));
+b.addEventListener("click", () => { activeEvent = b.dataset.event; render(); }));
 
 $("#confirm-cancel").addEventListener("click", () => $("#modal-confirm").classList.remove("show"));
 $("#confirm-delete").addEventListener("click", async () => {
@@ -896,12 +905,6 @@ $("#search").addEventListener("input", render);
 );
 $("#btn-csv").addEventListener("click", exportCSV);
 $("#btn-print").addEventListener("click", printCards);
-$("#btn-backup").addEventListener("click", backupJSON);
-$("#btn-restore").addEventListener("click", () => $("#restore-file").click());
-$("#restore-file").addEventListener("change", e => {
-  if(e.target.files[0]) restoreJSON(e.target.files[0]);
-  e.target.value = "";
-});
 
 document.querySelectorAll(".overlay").forEach(ov =>
   ov.addEventListener("click", e => { if(e.target === ov) ov.classList.remove("show"); }));
