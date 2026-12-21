@@ -1,0 +1,8 @@
+{
+  "rules": {
+    "kids": {
+      ".read": true,
+      ".write": true
+    }
+  }
+}
