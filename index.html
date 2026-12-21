@@ -1,0 +1,922 @@
+<!doctype html>
+<html lang="es-CR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mejoras Reina — Lista de niños y niñas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blue:#2f6fed; --blue-deep:#1d4ed8; --blue-soft:#e8f2ff;
+    --celeste:#7cc8f8; --celeste-soft:#e3f4ff;
+    --aqua:#4fd6c0; --aqua-deep:#14b8a6; --aqua-soft:#dcf7f2;
+    --ink:#14324d; --muted:#5d7a93; --line:#d8e9f6;
+    --bg1:#e9f5ff; --bg2:#e6faf6;
+    --card:#ffffff; --danger:#ef6a7a; --danger-soft:#ffe9ec;
+    --shadow:0 10px 30px rgba(31,84,140,.14);
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:'Nunito',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    color:var(--ink);
+    background:linear-gradient(155deg,var(--bg1) 0%,var(--bg2) 100%);
+    min-height:100vh;
+  }
+  button{font-family:inherit;cursor:pointer}
+  input,select,textarea{font-family:inherit;font-size:1rem}
+
+  /* ---------- Barra superior ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:20;
+    background:rgba(255,255,255,.86);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-inner{
+    max-width:1060px;margin:0 auto;padding:.8rem 1.1rem;
+    display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;
+  }
+  .brand{display:flex;align-items:center;gap:.6rem;font-weight:900;font-size:1.2rem}
+  .brand .logo{
+    width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--blue),var(--aqua-deep));color:#fff;font-size:1.2rem;
+    box-shadow:var(--shadow);
+  }
+  .brand small{display:block;font-size:.72rem;font-weight:700;color:var(--muted)}
+  .topbar-spacer{flex:1}
+  .user-chip{
+    display:flex;align-items:center;gap:.5rem;background:var(--aqua-soft);
+    color:#0f766e;font-weight:800;padding:.45rem .8rem;border-radius:999px;font-size:.88rem;
+  }
+  .icon-btn{
+    border:1px solid var(--line);background:#fff;color:var(--muted);
+    border-radius:12px;padding:.45rem .8rem;font-weight:700;font-size:.88rem;
+  }
+  .icon-btn:hover{background:var(--blue-soft);color:var(--blue-deep)}
+
+  /* ---------- Contenedor ---------- */
+  .wrap{max-width:1060px;margin:0 auto;padding:1.2rem 1.1rem 4rem}
+
+  /* ---------- Pantalla de acceso ---------- */
+  #view-login{min-height:calc(100vh - 80px);display:grid;place-items:center;padding:1.5rem 1rem}
+  .login-card{
+    width:100%;max-width:430px;background:var(--card);border-radius:26px;
+    box-shadow:var(--shadow);padding:2rem 1.8rem;border:1px solid #fff;
+  }
+  .login-card h1{margin:.2rem 0 .2rem;font-size:1.65rem;text-align:center}
+  .login-card .sub{text-align:center;color:var(--muted);margin:0 0 1.4rem;font-weight:600;font-size:.95rem}
+  .login-logo{
+    width:70px;height:70px;margin:0 auto .6rem;border-radius:22px;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--blue),var(--aqua-deep));color:#fff;font-size:2.2rem;
+  }
+  .field{margin-bottom:1rem}
+  .field label{display:block;font-weight:800;font-size:.9rem;margin-bottom:.4rem}
+  .person-row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+  .person-option{
+    border:2px solid var(--line);background:#fff;border-radius:16px;padding:.8rem .6rem;
+    text-align:center;font-weight:800;color:var(--muted);
+  }
+  .person-option.active{border-color:var(--blue);background:var(--blue-soft);color:var(--blue-deep)}
+  .person-option .emoji{font-size:1.5rem;display:block;margin-bottom:.25rem}
+  .code-input{
+    width:100%;border:2px solid var(--line);border-radius:14px;padding:.85rem 1rem;
+    font-size:1.25rem;letter-spacing:.55rem;text-align:center;font-weight:800;color:var(--ink);
+  }
+  .code-input:focus{outline:none;border-color:var(--blue);background:var(--celeste-soft)}
+  .btn-primary{
+    width:100%;border:none;border-radius:16px;padding:.95rem 1rem;font-size:1.05rem;font-weight:900;
+    color:#fff;background:linear-gradient(135deg,var(--blue-deep),var(--blue) 55%,var(--aqua-deep));
+    box-shadow:0 10px 22px rgba(47,111,237,.32);
+  }
+  .btn-primary:hover{filter:brightness(1.05)}
+  .login-error{color:#be2f45;font-weight:800;text-align:center;min-height:1.2rem;margin:.5rem 0 0;font-size:.9rem}
+  .login-note{margin-top:1.1rem;font-size:.78rem;color:var(--muted);text-align:center}
+  .shake{animation:shake .35s}
+  @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+  /* ---------- Banner de estado ---------- */
+  .banner{
+    display:none;margin:1rem 0;padding:.75rem 1rem;border-radius:14px;font-weight:700;font-size:.88rem;
+    background:#fff7e6;color:#92600a;border:1px solid #ffe2a8;
+  }
+  .banner.show{display:block}
+
+  /* ---------- Encabezado de la app ---------- */
+  .app-head{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin:.6rem 0 1rem}
+  .app-head h2{margin:0;font-size:1.35rem}
+  .app-head .muted{color:var(--muted);font-weight:600;font-size:.9rem}
+  .stats{display:grid;grid-template-columns:repeat(4,minmax(110px,1fr));gap:.7rem;margin:.4rem 0 1rem}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:.8rem .9rem;box-shadow:0 4px 14px rgba(31,84,140,.08)}
+  .stat .num{font-size:1.5rem;font-weight:900;color:var(--blue-deep)}
+  .stat .lbl{font-size:.78rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+  .stat.aqua .num{color:var(--aqua-deep)}
+  .tools{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center;margin-bottom:.8rem}
+  .filters{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-bottom:1.1rem}
+  .filter-select{border:2px solid var(--line);background:#fff;border-radius:12px;padding:.55rem .8rem;font-weight:700;color:var(--ink);font-size:.88rem}
+  .filter-select:focus{outline:none;border-color:var(--celeste)}
+  .undo-btn{margin-left:.7rem;border:none;background:#fff;color:var(--blue-deep);font-weight:800;border-radius:999px;padding:.28rem .75rem;font-size:.85rem;pointer-events:auto}
+  .event-tabs{display:flex;gap:.55rem;flex-wrap:wrap;margin-bottom:1rem}
+  .ev-tab{border:2px solid var(--line);background:#fff;color:var(--blue-deep);border-radius:999px;padding:.45rem .95rem;font-weight:800;font-size:.86rem}
+  .ev-tab.active{background:linear-gradient(135deg,var(--blue),var(--aqua-deep));color:#fff;border-color:transparent}
+  .meta-row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+  .event-chip{background:var(--aqua-soft);color:#0f766e;border-radius:999px;padding:.16rem .6rem;font-size:.76rem;font-weight:800}
+  .dador-line{font-size:.82rem;font-weight:700;color:var(--muted)}
+  #print-cards{display:none}
+  .search{
+    flex:1;min-width:210px;border:2px solid var(--line);border-radius:14px;padding:.65rem 1rem;background:#fff;
+  }
+  .search:focus{outline:none;border-color:var(--celeste)}
+  .btn{border:none;border-radius:14px;padding:.68rem 1.05rem;font-weight:800;font-size:.92rem;display:inline-flex;align-items:center;gap:.45rem}
+  .btn-add{color:#fff;background:linear-gradient(135deg,var(--blue-deep),var(--aqua-deep));box-shadow:0 8px 18px rgba(20,184,166,.28)}
+  .btn-ghost{background:#fff;border:1px solid var(--line);color:var(--blue-deep)}
+  .btn-ghost:hover{background:var(--blue-soft)}
+
+  /* ---------- Tarjetas ---------- */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1rem}
+  .kid-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.05rem;box-shadow:0 6px 18px rgba(31,84,140,.10);display:flex;flex-direction:column;gap:.6rem}
+  .kid-top{display:flex;align-items:center;gap:.7rem}
+  .avatar{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:1.4rem;flex:none}
+  .avatar.nino{background:var(--blue-soft)}
+  .avatar.nina{background:#ffe8f0}
+  .kid-name{font-weight:900;font-size:1.05rem;line-height:1.2}
+  .kid-sub{font-size:.83rem;color:var(--muted);font-weight:600}
+  .badge{display:inline-block;padding:.16rem .6rem;border-radius:999px;font-size:.74rem;font-weight:800;margin-left:.4rem}
+  .badge.nino{background:var(--blue-soft);color:var(--blue-deep)}
+  .badge.nina{background:#ffe8f0;color:#be3a72}
+  .age-chip{background:var(--aqua-soft);color:#0f766e;border-radius:999px;padding:.16rem .6rem;font-size:.78rem;font-weight:800}
+  .gift-row{display:flex;gap:.5rem;align-items:flex-start;background:var(--celeste-soft);border-radius:12px;padding:.55rem .7rem;font-size:.9rem}
+  .gift-row.empty{background:#f3f8fc;color:var(--muted);font-style:italic}
+  .delivered-row{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:.88rem;color:var(--aqua-deep)}
+  .delivered-row input{width:18px;height:18px;accent-color:var(--aqua-deep)}
+  .card-actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:auto}
+  .mini{border:1px solid var(--line);background:#fff;color:var(--blue-deep);border-radius:11px;padding:.42rem .7rem;font-size:.82rem;font-weight:800}
+  .mini:hover{background:var(--blue-soft)}
+  .mini.danger{color:var(--danger)}
+  .mini.danger:hover{background:var(--danger-soft)}
+  .empty-state{text-align:center;padding:3rem 1rem;color:var(--muted)}
+  .empty-state .big{font-size:3rem;margin-bottom:.6rem}
+
+  /* ---------- Modal ---------- */
+  .overlay{position:fixed;inset:0;background:rgba(15,45,75,.45);display:none;place-items:center;padding:1rem;z-index:40}
+  .overlay.show{display:grid}
+  .modal{background:#fff;border-radius:22px;width:100%;max-width:460px;padding:1.6rem;box-shadow:var(--shadow);max-height:92vh;overflow:auto}
+  .modal h3{margin:0 0 1.1rem;font-size:1.25rem}
+  .gender-seg{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+  .seg-btn{border:2px solid var(--line);border-radius:14px;padding:.7rem;font-weight:800;background:#fff;color:var(--muted)}
+  .seg-btn.active.nino{border-color:var(--blue);background:var(--blue-soft);color:var(--blue-deep)}
+  .seg-btn.active.nina{border-color:#ec6aa2;background:#ffe8f0;color:#be3a72}
+  .modal-actions{display:flex;gap:.7rem;margin-top:1.3rem}
+  .modal-actions .btn{flex:1;justify-content:center}
+  .hint{font-size:.78rem;color:var(--muted);margin-top:.25rem}
+  .confirm-text{font-weight:700;margin-bottom:1.1rem}
+
+  /* ---------- Toast ---------- */
+  #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:.7rem 1.2rem;border-radius:14px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:90%}
+  #toast.show{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}
+
+  footer{text-align:center;color:var(--muted);font-size:.78rem;padding:1.5rem 0 0}
+
+  /* ---------- Impresión ---------- */
+  @media print{
+    #view-login,#view-app,.banner,#toast,.no-print{display:none !important}
+    body{background:#fff}
+    #print-cards{display:block}
+    .print-page{display:grid;grid-template-columns:repeat(3,1fr);gap:10mm;page-break-after:always;padding:6mm}
+    .print-page:last-child{page-break-after:auto}
+    .print-card{border:1.6px dashed #4aa3d8;border-radius:16px;padding:14px;min-height:215px;break-inside:avoid;color:#12304a;background:#fff}
+    .print-card .pc-emoji{font-size:2.1rem;text-align:center}
+    .print-card .pc-name{font-weight:900;font-size:1.05rem;text-align:center;margin:.3rem 0}
+    .print-card .pc-sub{text-align:center;font-size:.84rem;color:#3d5a72;margin-bottom:.55rem}
+    .print-card .pc-row{font-size:.84rem;margin:.28rem 0}
+    .print-card .pc-msg{margin-top:.65rem;font-style:italic;text-align:center;font-size:.85rem;border-top:1px solid #cfe6f5;padding-top:.55rem}
+  }
+  @media (max-width:640px){
+    .stats{grid-template-columns:1fr 1fr}
+    .app-head h2{width:100%}
+  }
+</style>
+</head>
+<body>
+
+<!-- ======================= Pantalla de acceso ======================= -->
+<section id="view-login">
+  <div class="login-card">
+    <div class="login-logo">🎁</div>
+    <h1>Mejoras Reina</h1>
+    <p class="sub">Lista de niños y niñas para los eventos familiares</p>
+
+    <div class="field">
+      <label>¿Quién entra?</label>
+      <div class="person-row">
+        <button type="button" class="person-option" data-person="Eykel"><span class="emoji">🧒🏻</span>Eykel</button>
+        <button type="button" class="person-option" data-person="Daniel"><span class="emoji">👦🏽</span>Daniel</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="code-input">Código de acceso</label>
+      <input id="code-input" class="code-input" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="••••••" />
+    </div>
+
+    <button id="btn-login" class="btn-primary" type="button">Entrar a la lista</button>
+    <p id="login-error" class="login-error"></p>
+    <p class="login-note">Usa el nombre y el código que te compartió la familia. Sin código válido no se puede ver la lista.</p>
+  </div>
+</section>
+
+<!-- ======================= Aplicación ======================= -->
+<div id="view-app" style="display:none">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="logo">🎁</div>
+        <div>Mejoras Reina<small>Niños y niñas · Regalos para eventos</small></div>
+      </div>
+      <div class="topbar-spacer"></div>
+      <div class="user-chip" id="user-chip">👤</div>
+      <button class="icon-btn no-print" id="btn-logout" type="button">Salir</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="banner" id="offline-banner">📌 Modo local: la base de datos en la nube aún no está configurada; los cambios se guardan solo en este teléfono. Sigue la guía <b>LEEME-GITHUB.md</b> para compartir la lista entre dispositivos.</div>
+
+    <div class="app-head">
+      <h2>Lista de regalos</h2>
+      <span class="muted" id="head-date"></span>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="num" id="st-total">0</div><div class="lbl">Total</div></div>
+      <div class="stat"><div class="num" id="st-ninos">0</div><div class="lbl">Niños</div></div>
+      <div class="stat aqua"><div class="num" id="st-ninas">0</div><div class="lbl">Niñas</div></div>
+      <div class="stat"><div class="num" id="st-pending">0</div><div class="lbl">Pendientes</div></div>
+    </div>
+
+    <div class="event-tabs no-print" id="event-tabs">
+      <button class="ev-tab active" type="button" data-event="todos">Todos</button>
+      <button class="ev-tab" type="button" data-event="Navidad">🎄 Navidad</button>
+      <button class="ev-tab" type="button" data-event="Día de Reyes">👑 Día de Reyes</button>
+      <button class="ev-tab" type="button" data-event="Cumpleaños">🎂 Cumpleaños</button>
+      <button class="ev-tab" type="button" data-event="Otro">🎁 Otro evento</button>
+    </div>
+
+    <div class="tools no-print">
+      <input class="search" id="search" type="search" placeholder="Buscar por nombre, apellidos o regalo…" />
+      <button class="btn btn-add" id="btn-add" type="button">＋ Agregar niño o niña</button>
+      <button class="btn btn-ghost" id="btn-csv" type="button">⬇ Exportar CSV</button>
+      <button class="btn btn-ghost" id="btn-print" type="button">🖨 Imprimir</button>
+    </div>
+
+    <div class="filters no-print">
+      <select id="f-estado" class="filter-select">
+        <option value="todos">Todos los estados</option>
+        <option value="pendientes">Solo pendientes</option>
+        <option value="entregados">Solo entregados</option>
+      </select>
+      <select id="f-genero" class="filter-select">
+        <option value="todos">Todos los niños y niñas</option>
+        <option value="Niño">Solo niños</option>
+        <option value="Niña">Solo niñas</option>
+      </select>
+      <select id="f-orden" class="filter-select">
+        <option value="recientes">Más recientes</option>
+        <option value="edad">Ordenar por edad</option>
+        <option value="nombre">Ordenar por nombre</option>
+      </select>
+      <button class="btn btn-ghost" id="btn-backup" type="button">💾 Respaldar lista</button>
+      <button class="btn btn-ghost" id="btn-restore" type="button">♻ Restaurar respaldo</button>
+      <input type="file" id="restore-file" accept="application/json,.json" hidden />
+    </div>
+
+    <div class="grid" id="grid"></div>
+    <div class="empty-state" id="empty-state" style="display:none">
+      <div class="big">🧸</div>
+      <h3 id="empty-title">Todavía no hay niños en la lista</h3>
+      <p id="empty-msg">Presiona <b>Agregar niño o niña</b> para registrar al primero.</p>
+    </div>
+
+    <footer>Mejoras Reina · La lista se guarda en la base de datos de la familia y se ve en cualquier dispositivo.</footer>
+  </main>
+</div>
+
+<!-- Tarjetas imprimibles (solo se muestran al imprimir) -->
+<div id="print-cards"></div>
+
+<!-- ======================= Modal de formulario ======================= -->
+<div class="overlay" id="modal-form">
+  <div class="modal">
+    <h3 id="form-title">Agregar niño o niña</h3>
+    <div class="field">
+      <label>Género</label>
+      <div class="gender-seg">
+        <button type="button" class="seg-btn nino" data-gender="Niño">🧒 Niño</button>
+        <button type="button" class="seg-btn nina" data-gender="Niña">👧 Niña</button>
+      </div>
+    </div>
+    <div class="field">
+      <label for="f-nombre">Nombre *</label>
+      <input id="f-nombre" class="search" style="width:100%" maxlength="40" />
+    </div>
+    <div class="field">
+      <label for="f-apellidos">Apellidos</label>
+      <input id="f-apellidos" class="search" style="width:100%" maxlength="60" />
+    </div>
+    <div class="field">
+      <label for="f-edad">Edad (opcional)</label>
+      <input id="f-edad" type="number" min="0" max="17" class="search" style="width:100%" />
+      <div class="hint">Puedes dejarlo vacío si no sabes la edad.</div>
+    </div>
+    <div class="field">
+      <label for="f-regalo">Regalo (opcional)</label>
+      <textarea id="f-regalo" rows="2" class="search" style="width:100%;resize:vertical" maxlength="120"></textarea>
+      <div class="hint">Se puede guardar sin regalo y agregarle después.</div>
+    </div>
+    <div class="field">
+      <label for="f-evento">Evento</label>
+      <select id="f-evento" class="search" style="width:100%">
+        <option value="Navidad">🎄 Navidad</option>
+        <option value="Día de Reyes">👑 Día de Reyes</option>
+        <option value="Cumpleaños">🎂 Cumpleaños</option>
+        <option value="Otro">🎁 Otro evento</option>
+      </select>
+      <input id="f-evento-texto" class="search" style="width:100%;display:none;margin-top:.5rem" maxlength="30" placeholder="Escribe el nombre del evento (ej.: Día del Niño)" />
+    </div>
+    <div class="field">
+      <label for="f-dador">¿Quién dará el regalo?</label>
+      <select id="f-dador" class="search" style="width:100%">
+        <option value="Por definir">Por definir</option>
+        <option value="Eykel">Eykel</option>
+        <option value="Daniel">Daniel</option>
+      </select>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="form-cancel" type="button">Cancelar</button>
+      <button class="btn btn-add" id="form-save" type="button">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======================= Confirmación de borrado ======================= -->
+<div class="overlay" id="modal-confirm">
+  <div class="modal">
+    <h3>¿Borrar este registro?</h3>
+    <p class="confirm-text" id="confirm-text">Se quitará de la lista de forma permanente.</p>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="confirm-cancel" type="button">Conservar</button>
+      <button class="btn" id="confirm-delete" type="button" style="background:var(--danger);color:#fff">Sí, borrar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======================= Aviso de posible duplicado ======================= -->
+<div class="overlay" id="modal-dup">
+  <div class="modal">
+    <h3>👀 Posible niño o niña repetido</h3>
+    <p class="confirm-text" id="dup-text">Ya existe alguien con ese nombre, apellidos y edad en la lista.</p>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="dup-back" type="button">Volver al formulario</button>
+      <button class="btn btn-add" id="dup-force" type="button">Agregar de todos modos</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+/* =====================================================================
+   1) CONFIGURACIÓN — aquí pegas la dirección de tu base de datos Firebase.
+      Guía completa en LEEME-GITHUB.md.
+   ===================================================================== */
+const FIREBASE = {
+  // Base de datos en la nube de la familia (Realtime Database).
+  databaseURL: "https://mejoras-reina-default-rtdb.firebaseio.com/"
+};
+
+// Accesos de la familia (se comparte fuera de la página; ver la nota de seguridad).
+const USERS = [
+  { name: "Eykel",  code: "071324" },
+  { name: "Daniel", code: "836391" }
+];
+
+/* =====================================================================
+   2) ESTADO
+   ===================================================================== */
+let kids = [];
+let session = null;
+let selectedPerson = null;
+let selectedGender = "Niño";
+let editingId = null;
+let pendingDeleteId = null;
+let filters = { estado: "todos", genero: "todos", orden: "recientes" };
+let activeEvent = "todos";
+let lastDeleted = null;
+let undoTimer = null;
+
+const EVENT_MESSAGES = {
+  "Navidad": "¡Que la magia de Navidad llene tu corazón! Este regalo viene con mucho cariño.",
+  "Día de Reyes": "Los Reyes traen tu ilusión. ¡Que este regalo te llene de alegría!",
+  "Cumpleaños": "¡Feliz cumpleaños! Que este regalo celebre lo especial que eres."
+};
+const EVENT_EMOJI = { "Navidad":"🎄", "Día de Reyes":"👑", "Cumpleaños":"🎂", "Otro":"🎁" };
+
+const $ = (sel) => document.querySelector(sel);
+const dbReady = () => /firebaseio\.com/.test(FIREBASE.databaseURL) && !FIREBASE.databaseURL.startsWith("PON-AQUI");
+
+function toast(msg){
+  const t = $("#toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(t._h);
+  t._h = setTimeout(()=>t.classList.remove("show"), 2200);
+}
+
+/* =====================================================================
+   3) BASE DE DATOS (Firebase Realtime REST) con respaldo local
+   ===================================================================== */
+function dbUrl(path){
+  return FIREBASE.databaseURL.replace(/\/?$/, "/") + path + ".json";
+}
+async function dbFetch(method, path, body){
+  const res = await fetch(dbUrl(path), {
+    method,
+    headers: { "Content-Type": "application/json" },
+    body: body === undefined ? undefined : JSON.stringify(body)
+  });
+  if(!res.ok) throw new Error("HTTP " + res.status);
+  if(res.status === 204) return null;
+  return res.json();
+}
+function cacheLocal(){
+  try { localStorage.setItem("mr-kids-cache", JSON.stringify(kids)); } catch(e){}
+}
+function readCache(){
+  try { return JSON.parse(localStorage.getItem("mr-kids-cache") || "[]"); } catch(e){ return []; }
+}
+
+async function loadKids(){
+  if(dbReady()){
+    try{
+      const raw = await dbFetch("GET", "kids");
+      kids = raw ? Object.entries(raw).map(([id, v]) => ({ id, ...v })) : [];
+      cacheLocal();
+      $("#offline-banner").classList.remove("show");
+      return;
+    }catch(e){
+      kids = readCache();
+      $("#offline-banner").classList.add("show");
+      return;
+    }
+  }
+  kids = readCache();
+  $("#offline-banner").classList.add("show");
+}
+
+async function addKid(data){
+  if(dbReady()){
+    const saved = { ...data, creadoPor: session.name };
+    const res = await dbFetch("POST", "kids", saved);
+    kids.push({ id: res.name, ...saved });
+  }else{
+    const saved = { ...data, id: "local-" + Date.now(), creadoPor: session.name };
+    kids.push(saved);
+  }
+  cacheLocal(); render();
+}
+async function updateKid(id, patch){
+  const idx = kids.findIndex(k => k.id === id);
+  if(idx < 0) return;
+  kids[idx] = { ...kids[idx], ...patch };
+  if(dbReady()){
+    const { id: _omit, ...payload } = kids[idx];
+    await dbFetch("PUT", "kids/" + id, payload);
+  }
+  cacheLocal(); render();
+}
+async function removeKid(id){
+  const rec = kids.find(k => k.id === id);
+  if(dbReady()){ try{ await dbFetch("DELETE", "kids/" + id); }catch(e){} }
+  kids = kids.filter(k => k.id !== id);
+  cacheLocal(); render();
+  if(rec) scheduleUndo(rec);
+}
+function scheduleUndo(rec){
+  lastDeleted = rec;
+  const t = $("#toast");
+  t.innerHTML = `${escapeHtml(rec.nombre || "Registro")} borrado <button type="button" id="undo-btn" class="undo-btn">Deshacer</button>`;
+  t.classList.add("show");
+  clearTimeout(undoTimer);
+  undoTimer = setTimeout(() => { t.classList.remove("show"); t.textContent = ""; lastDeleted = null; }, 6000);
+  $("#undo-btn").addEventListener("click", restoreDeleted);
+}
+async function restoreDeleted(){
+  if(!lastDeleted) return;
+  const rec = lastDeleted;
+  if(dbReady()){
+    const { id: _omit, ...payload } = rec;
+    try{ await dbFetch("PUT", "kids/" + rec.id, payload); }catch(e){}
+  }
+  kids.push(rec);
+  cacheLocal(); render();
+  clearTimeout(undoTimer);
+  const t = $("#toast");
+  t.textContent = "Registro restaurado";
+  t.classList.add("show");
+  undoTimer = setTimeout(() => { t.classList.remove("show"); t.textContent = ""; }, 1800);
+  lastDeleted = null;
+}
+function backupJSON(){
+  const data = { app: "mejoras-reina", version: 1, fecha: new Date().toISOString(), kids };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "mejoras-reina-respaldo-" + new Date().toISOString().slice(0, 10) + ".json";
+  a.click();
+  URL.revokeObjectURL(a.href);
+  toast("Respaldo descargado (" + kids.length + " registros)");
+}
+async function restoreJSON(file){
+  let data;
+  try{ data = JSON.parse(await file.text()); }catch(e){ toast("Ese archivo no es un respaldo válido"); return; }
+  const arr = Array.isArray(data) ? data : data.kids;
+  if(!Array.isArray(arr) || !arr.length){ toast("El respaldo no tiene registros"); return; }
+  if(!confirm("¿Reemplazar la lista actual con " + arr.length + " registros del respaldo?")) return;
+  if(dbReady()){
+    try{
+      const current = await dbFetch("GET", "kids");
+      if(current) for(const id of Object.keys(current)){ try{ await dbFetch("DELETE", "kids/" + id); }catch(e){} }
+      for(const item of arr){
+        const { id: _omit, ...payload } = item;
+        await dbFetch("POST", "kids", payload);
+      }
+      await loadKids();
+    }catch(e){ toast("No se pudo restaurar en la nube; revisa la conexión"); return; }
+  }else{
+    kids = arr; cacheLocal(); render();
+  }
+  toast("Respaldo restaurado: " + arr.length + " registros");
+}
+async function duplicateKid(id){
+  const src = kids.find(k => k.id === id);
+  if(!src) return;
+  const copy = {
+    nombre: src.nombre, apellidos: src.apellidos, edad: src.edad,
+    genero: src.genero, regalo: src.regalo,
+    evento: src.evento, eventoTexto: src.eventoTexto, dador: src.dador,
+    entregado: false, creadoEn: new Date().toISOString(), creadoPor: session.name
+  };
+  if(dbReady()){
+    const res = await dbFetch("POST", "kids", copy);
+    kids.push({ id: res.name, ...copy });
+  }else{
+    copy.id = "local-" + Date.now();
+    kids.push(copy);
+  }
+  cacheLocal(); render();
+  toast("Registro duplicado como pendiente de entrega");
+}
+
+/* =====================================================================
+   4) RENDER
+   ===================================================================== */
+function edadNum(k){ return (k.edad === null || k.edad === undefined || k.edad === "") ? 999 : Number(k.edad); }
+function eventLabel(k){
+  if(!k.evento) return "General";
+  if(k.evento === "Otro") return k.eventoTexto?.trim() || "Otro evento";
+  return k.evento;
+}
+function eventEmoji(k){ return EVENT_EMOJI[k.evento] || "🎁"; }
+function matchesFilters(k){
+  if(filters.estado === "pendientes" && k.entregado) return false;
+  if(filters.estado === "entregados" && !k.entregado) return false;
+  if(filters.genero !== "todos" && k.genero !== filters.genero) return false;
+  if(activeEvent !== "todos"){
+    if(activeEvent === "Otro"){ if(k.evento !== "Otro") return false; }
+    else if(k.evento !== activeEvent) return false;
+  }
+  return true;
+}
+function applySort(list){
+  const arr = [...list];
+  if(filters.orden === "edad"){
+    arr.sort((a,b) => (edadNum(a) - edadNum(b)) || String(a.nombre || "").localeCompare(String(b.nombre || ""), "es"));
+  }else if(filters.orden === "nombre"){
+    arr.sort((a,b) => String(a.nombre || "").localeCompare(String(b.nombre || ""), "es"));
+  }else{
+    arr.sort((a,b) => (!!a.entregado - !!b.entregado) || new Date(b.creadoEn || 0) - new Date(a.creadoEn || 0));
+  }
+  return arr;
+}
+function visibleKids(){
+  const q = $("#search").value.trim().toLowerCase();
+  return applySort(kids.filter(k =>
+    matchesFilters(k) &&
+    (!q || [k.nombre, k.apellidos, k.regalo].join(" ").toLowerCase().includes(q))
+  ));
+}
+function fmtDate(iso){
+  if(!iso) return "";
+  const d = new Date(iso);
+  return d.toLocaleString("es-CR", { day:"2-digit", month:"short", hour:"2-digit", minute:"2-digit" });
+}
+function renderStats(){
+  $("#st-total").textContent = kids.length;
+  $("#st-ninos").textContent = kids.filter(k=>k.genero==="Niño").length;
+  $("#st-ninas").textContent = kids.filter(k=>k.genero==="Niña").length;
+  $("#st-pending").textContent = kids.filter(k=>!k.entregado).length;
+}
+function render(){
+  renderStats();
+  document.querySelectorAll(".ev-tab").forEach(b => b.classList.toggle("active", b.dataset.event === activeEvent));
+  const list = visibleKids();
+  $("#empty-state").style.display = list.length ? "none" : "block";
+  if(!list.length){
+    const filtered = kids.length > 0;
+    $("#empty-title").textContent = filtered ? "Nada coincide con el filtro" : "Todavía no hay niños en la lista";
+    $("#empty-msg").innerHTML = filtered
+      ? "Prueba con otro estado, género u otra búsqueda."
+      : "Presiona <b>Agregar niño o niña</b> para registrar al primero.";
+  }
+  const grid = $("#grid");
+  grid.innerHTML = "";
+  list.forEach(k => {
+    const isNina = k.genero === "Niña";
+    const card = document.createElement("article");
+    card.className = "kid-card";
+    card.innerHTML = `
+      <div class="kid-top">
+        <div class="avatar ${isNina ? "nina" : "nino"}">${isNina ? "👧" : "🧒"}</div>
+        <div>
+          <div class="kid-name"></div>
+          <div class="kid-sub"></div>
+        </div>
+      </div>
+      <div>
+        ${k.edad !== null && k.edad !== undefined && k.edad !== "" ? `<span class="age-chip">🎈 ${k.edad} años</span>` : ""}
+        <span class="badge ${isNina ? "nina" : "nino"}">${k.genero || "Sin género"}</span>
+      </div>
+      <div class="gift-row ${k.regalo ? "" : "empty"}">
+        <span>🎁</span><span>${k.regalo ? escapeHtml(k.regalo) : "Regalo sin definir todavía"}</span>
+      </div>
+      <div class="meta-row">
+        <span class="event-chip">${eventEmoji(k)} ${escapeHtml(eventLabel(k))}</span>
+        <span class="dador-line">🎀 Lo da: ${escapeHtml(k.dador || "Por definir")}</span>
+      </div>
+      <label class="delivered-row">
+        <input type="checkbox" data-action="toggle" ${k.entregado ? "checked" : ""} />
+        <span>${k.entregado ? "Entregado ✔" : "Regalo pendiente"}</span>
+      </label>
+      <div class="card-actions no-print">
+        <button class="mini" data-action="edit">✏️ Editar</button>
+        <button class="mini" data-action="duplicate">⧉ Duplicar</button>
+        <button class="mini danger" data-action="delete">🗑 Borrar</button>
+      </div>
+      <div class="kid-sub">Registrado por ${escapeHtml(k.creadoPor || "—")} · ${fmtDate(k.creadoEn)}</div>
+    `;
+    card.querySelector(".kid-name").textContent = k.nombre || "(sin nombre)";
+    card.querySelector(".kid-sub").textContent = k.apellidos || "";
+    card.querySelectorAll("[data-action]").forEach(btn => {
+      btn.addEventListener("click", () => handleCardAction(btn.dataset.action, k.id, btn));
+    });
+    grid.appendChild(card);
+  });
+}
+function escapeHtml(s){
+  return String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+}
+
+async function handleCardAction(action, id, btn){
+  if(action === "toggle"){
+    const k = kids.find(x=>x.id===id);
+    await updateKid(id, { entregado: btn.checked });
+    toast(btn.checked ? "Marca como entregado" : "Volvió a pendiente");
+    return;
+  }
+  if(action === "edit") openForm(id);
+  if(action === "duplicate") await duplicateKid(id);
+  if(action === "delete"){
+    pendingDeleteId = id;
+    const k = kids.find(x=>x.id===id);
+    $("#confirm-text").textContent = `Se quitará a “${k.nombre} ${k.apellidos || ""}” de la lista.`;
+    $("#modal-confirm").classList.add("show");
+  }
+}
+
+/* =====================================================================
+   5) FORMULARIO
+   ===================================================================== */
+function openForm(id){
+  editingId = id;
+  const k = id ? kids.find(x=>x.id===id) : null;
+  $("#form-title").textContent = k ? "Editar registro" : "Agregar niño o niña";
+  selectedGender = k ? k.genero : "Niño";
+  $("#f-nombre").value = k?.nombre || "";
+  $("#f-apellidos").value = k?.apellidos || "";
+  $("#f-edad").value = (k && k.edad !== null && k.edad !== undefined) ? k.edad : "";
+  $("#f-regalo").value = k?.regalo || "";
+  $("#f-evento").value = k?.evento || (activeEvent !== "todos" ? activeEvent : "Navidad");
+  $("#f-evento-texto").value = k?.eventoTexto || "";
+  $("#f-dador").value = k?.dador || "Por definir";
+  toggleOtroEvento();
+  syncGenderButtons();
+  $("#modal-form").classList.add("show");
+  setTimeout(()=>$("#f-nombre").focus(), 80);
+}
+function toggleOtroEvento(){
+  const esOtro = $("#f-evento").value === "Otro";
+  $("#f-evento-texto").style.display = esOtro ? "block" : "none";
+}
+function syncGenderButtons(){
+  document.querySelectorAll(".seg-btn").forEach(b=>{
+    b.classList.toggle("active", b.dataset.gender === selectedGender);
+  });
+}
+function normText(s){
+  return String(s ?? "").toLowerCase().normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim();
+}
+function edadKey(v){ return (v === null || v === undefined || v === "") ? "" : String(v); }
+function kidKey(nombre, apellidos, edad){ return normText(nombre) + "|" + normText(apellidos) + "|" + edadKey(edad); }
+
+async function saveForm(force){
+  const nombre = $("#f-nombre").value.trim();
+  if(!nombre){ toast("Escribe al menos el nombre"); $("#f-nombre").focus(); return; }
+  const apellidos = $("#f-apellidos").value.trim();
+  const edadRaw = $("#f-edad").value.trim();
+  const edad = edadRaw === "" ? null : Math.max(0, Math.min(17, Number(edadRaw)));
+  const regalo = $("#f-regalo").value.trim();
+  const evento = $("#f-evento").value;
+  const eventoTexto = evento === "Otro" ? $("#f-evento-texto").value.trim() : "";
+  const dador = $("#f-dador").value;
+  const payload = { nombre, apellidos, edad, genero: selectedGender, regalo, evento, eventoTexto, dador };
+
+  const key = kidKey(nombre, apellidos, edad);
+  const dup = kids.find(k => k.id !== editingId && kidKey(k.nombre, k.apellidos, k.edad) === key);
+  if(dup && !force){
+    $("#dup-text").innerHTML =
+      `Ya está en la lista <b>${escapeHtml(`${dup.nombre} ${dup.apellidos || ""}`.trim())}</b> ` +
+      `(${dup.edad === null || dup.edad === undefined || dup.edad === "" ? "sin edad" : dup.edad + " años"}). ` +
+      `¿Lo agregas de todos modos?`;
+    $("#modal-dup").classList.add("show");
+    return;
+  }
+
+  if(editingId){
+    await updateKid(editingId, payload);
+    toast("Registro actualizado");
+  }else{
+    payload.entregado = false;
+    payload.creadoEn = new Date().toISOString();
+    await addKid(payload);
+    toast("Niño o niña agregado a la lista");
+  }
+  $("#modal-form").classList.remove("show");
+}
+
+/* =====================================================================
+   6) ACCIONES GENERALES
+   ===================================================================== */
+function eventMessage(k){
+  if(k.evento === "Otro") return "Con mucho cariño para ti. ¡Que disfrutes este regalo!";
+  return EVENT_MESSAGES[k.evento] || "Con mucho cariño para ti. ¡Que disfrutes este regalo!";
+}
+function pcCard(k){
+  const nombre = `${k.nombre || ""} ${k.apellidos || ""}`.trim();
+  const edad = (k.edad === null || k.edad === undefined || k.edad === "") ? "Sin edad" : `${k.edad} años`;
+  const regalo = k.regalo ? escapeHtml(k.regalo) : "Regalo por definir";
+  return `<div class="print-card">
+    <div class="pc-emoji">${k.genero === "Niña" ? "👧" : "🧒"}</div>
+    <div class="pc-name">${escapeHtml(nombre)}</div>
+    <div class="pc-sub">${edad} · ${escapeHtml(eventLabel(k))}</div>
+    <div class="pc-row">🎁 <b>Regalo:</b> ${regalo}</div>
+    <div class="pc-row">🎀 <b>Lo da:</b> ${escapeHtml(k.dador || "Por definir")}</div>
+    <div class="pc-msg">${escapeHtml(eventMessage(k))}</div>
+  </div>`;
+}
+function printCards(){
+  const list = visibleKids();
+  if(!list.length){ toast("No hay tarjetas en el filtro actual para imprimir"); return; }
+  const pages = [];
+  for(let i = 0; i < list.length; i += 6){
+    pages.push(`<div class="print-page">${list.slice(i, i + 6).map(pcCard).join("")}</div>`);
+  }
+  $("#print-cards").innerHTML = pages.join("");
+  window.print();
+}
+function exportCSV(){
+  const rows = [["Nombre","Apellidos","Edad","Género","Evento","Regalo","Quién lo da","Entregado","Registrado por","Fecha"]];
+  sorted(kids).forEach(k => rows.push([
+    k.nombre, k.apellidos, k.edad ?? "", k.genero, eventLabel(k), k.regalo,
+    k.dador || "Por definir", k.entregado ? "Sí" : "No", k.creadoPor || "", fmtDate(k.creadoEn)
+  ]));
+  const csv = "﻿" + rows.map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(",")).join("\n");
+  const blob = new Blob([csv], { type:"text/csv;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "mejoras-reina.csv";
+  a.click();
+  URL.revokeObjectURL(a.href);
+  toast("CSV descargado");
+}
+
+/* =====================================================================
+   7) ACCESO (nombre + código)
+   ===================================================================== */
+function renderLoginState(){
+  document.querySelectorAll(".person-option").forEach(b =>
+    b.classList.toggle("active", b.dataset.person === selectedPerson));
+}
+function tryLogin(){
+  const code = $("#code-input").value.trim();
+  const err = $("#login-error");
+  const user = USERS.find(u => u.name === selectedPerson && u.code === code);
+  if(!selectedPerson || !user){
+    err.textContent = "Nombre o código incorrecto. Revisa e intenta de nuevo.";
+    $("#view-login .login-card").classList.add("shake");
+    setTimeout(()=>$("#view-login .login-card").classList.remove("shake"), 400);
+    return;
+  }
+  err.textContent = "";
+  session = { name: user.name, code };
+  sessionStorage.setItem("mr-session", JSON.stringify(session));
+  enterApp();
+}
+function enterApp(){
+  $("#view-login").style.display = "none";
+  $("#view-app").style.display = "block";
+  $("#user-chip").textContent = "👤 " + session.name;
+  $("#head-date").textContent = new Date().toLocaleDateString("es-CR", { weekday:"long", day:"numeric", month:"long" });
+  loadKids().then(render);
+}
+function logout(){
+  sessionStorage.removeItem("mr-session");
+  session = null;
+  $("#view-app").style.display = "none";
+  $("#view-login").style.display = "grid";
+  $("#code-input").value = "";
+}
+
+/* =====================================================================
+   8) EVENTOS E INICIO
+   ===================================================================== */
+document.querySelectorAll(".person-option").forEach(b =>
+  b.addEventListener("click", () => { selectedPerson = b.dataset.person; renderLoginState(); }));
+$("#code-input").addEventListener("keydown", e => { if(e.key === "Enter") tryLogin(); });
+$("#btn-login").addEventListener("click", tryLogin);
+$("#btn-logout").addEventListener("click", logout);
+
+$("#btn-add").addEventListener("click", () => openForm(null));
+$("#form-cancel").addEventListener("click", () => $("#modal-form").classList.remove("show"));
+$("#form-save").addEventListener("click", () => saveForm(false));
+document.querySelectorAll(".seg-btn").forEach(b =>
+  b.addEventListener("click", () => { selectedGender = b.dataset.gender; syncGenderButtons(); }));
+$("#f-evento").addEventListener("change", toggleOtroEvento);
+document.querySelectorAll(".ev-tab").forEach(b =>
+  b.addEventListener("click", () => { activeEvent = b.dataset.event; render(); }));
+
+$("#confirm-cancel").addEventListener("click", () => $("#modal-confirm").classList.remove("show"));
+$("#confirm-delete").addEventListener("click", async () => {
+  await removeKid(pendingDeleteId);
+  pendingDeleteId = null;
+  $("#modal-confirm").classList.remove("show");
+});
+
+$("#dup-back").addEventListener("click", () => $("#modal-dup").classList.remove("show"));
+$("#dup-force").addEventListener("click", () => saveForm(true));
+
+$("#search").addEventListener("input", render);
+["f-estado","f-genero","f-orden"].forEach(id =>
+  $("#" + id).addEventListener("change", () => {
+    filters[id.replace("f-", "")] = $("#" + id).value;
+    render();
+  })
+);
+$("#btn-csv").addEventListener("click", exportCSV);
+$("#btn-print").addEventListener("click", printCards);
+$("#btn-backup").addEventListener("click", backupJSON);
+$("#btn-restore").addEventListener("click", () => $("#restore-file").click());
+$("#restore-file").addEventListener("change", e => {
+  if(e.target.files[0]) restoreJSON(e.target.files[0]);
+  e.target.value = "";
+});
+
+document.querySelectorAll(".overlay").forEach(ov =>
+  ov.addEventListener("click", e => { if(e.target === ov) ov.classList.remove("show"); }));
+
+(function init(){
+  const saved = sessionStorage.getItem("mr-session");
+  if(saved){
+    try{ session = JSON.parse(saved); }catch(e){ session = null; }
+  }
+  if(session && USERS.some(u => u.name === session.name && u.code === session.code)){
+    enterApp();
+  }else{
+    session = null;
+  }
+})();
+</script>
+</body>
+</html>
